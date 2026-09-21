@@ -3,6 +3,22 @@
 Reverse engineering of the fingerprint sensor in the **Huawei MateBook 13 (2020)**
 (WRTB-WXX9 / M1260), and of the Goodix Milan-SPI family generally.
 
+> ### ⭐ 2026-09-21 — there is now a working driver. If you just want fingerprint login, use it.
+>
+> [**@GodsQuantum's rel23 driver**](https://github.com/GodsQuantum/huawei-matebook-13-linux/releases/tag/fingerprint-gxfp51a0-rel23)
+> is a native libfprint driver (`sensor → libfprint → fprintd → PAM/lock screen`)
+> with a real partial-print matcher (FAST-9 + BRIEF + RANSAC). It is validated on the
+> MateBook 13 **2021** (ST411/ `GF_ST411SEC_APP_14115`) and installs cleanly on the
+> **2020** too: genuine finger accepted, a different finger rejected, fingerprint
+> unlock working. **That is the thing to install.**
+>
+> **This repository is the reverse-engineering *reference* that driver was built on** —
+> first contact (reset polarity + `SPI_CS_HIGH`), the PMK/TLS-PSK decrypt, the full
+> imaging pipeline, and the firmware extractor — plus the place to work out sibling
+> parts a single-target driver can't cover (e.g. the HC32-based
+> `GF_HC460SEC_APP_14104` units, which are a *different MCU* and need their own path).
+> It is no longer trying to be its own driver; that problem is solved better upstream.
+
 **Status (2026-09-17): the sensor produces real fingerprint images on Linux.**
 Capture, transport, decrypt, decode and enhancement work end to end — see
 [docs/IMAGING.md](docs/IMAGING.md) for the full method (FDT payload format, the
