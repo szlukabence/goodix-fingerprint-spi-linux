@@ -1,5 +1,10 @@
 # Goodix GXFP51A0 "Milan-SPI" — protocol specification, tooling and driver
 
+[![Fingerprint login](https://img.shields.io/badge/fingerprint_login-working_on_Linux-2ea44f)](https://github.com/GodsQuantum/huawei-matebook-13-linux/releases/tag/fingerprint-gxfp51a0-rel23)
+[![This repo](https://img.shields.io/badge/this_repo-reverse--engineering_reference-1f6feb)](#what-is-established-here)
+[![License](https://img.shields.io/badge/license-GPL--2.0-informational)](#licence)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-support-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/szlukabence)
+
 Reverse engineering of the fingerprint sensor in the **Huawei MateBook 13 (2020)**
 (WRTB-WXX9 / M1260), and of the Goodix Milan-SPI family generally.
 
@@ -81,7 +86,7 @@ This matters more than anything else here.
 | **GXFP5187** (MateBook X Pro) | ✅ **fully working** — enrol + verify via fprintd, own matcher | [Sigfrodr/libfprint-goodixtls](https://github.com/Sigfrodr/libfprint-goodixtls) |
 | **GDIX51C0** (MateBook 16s) | ✅ **working** libfprint driver — images, enrol | [berkekbgz/libfprint-goodix-spi](https://github.com/berkekbgz/libfprint-goodix-spi) |
 | **GDIX51C0** | ✅ PoC — scan, enrol, delete | [lexakimov/goodix51c0_spi-reversing](https://github.com/lexakimov/goodix51c0_spi-reversing) |
-| **GXFP51A0** | 🟡 **first contact 2026-09-13** — replies to commands; driver work in progress | this repo |
+| **GXFP51A0** | ✅ **working** — fingerprint login via [GodsQuantum's rel23](https://github.com/GodsQuantum/huawei-matebook-13-linux) driver; this repo is the RE reference behind it | this repo |
 
 Until 2026-09-13, four independent GXFP51A0 machines and four independent
 investigators all read `0xff`. **If you are one of them, try
